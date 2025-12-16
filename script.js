@@ -142,3 +142,18 @@ document.getElementById('form-contato')?.addEventListener('submit', (e) => {
   alert('Obrigado por entrar em contato! 🚀');
   e.target.reset();
 });
+
+// Baixar CV como PDF (usa impressão do navegador)
+document.getElementById('btnPdf')?.addEventListener('click', () => {
+  // força modo claro no PDF (fica mais "currículo")
+  const prevMode = localStorage.getItem('themeMode') || 'auto';
+  applyThemeMode('light');
+
+  // dá um tempinho pro CSS aplicar antes de imprimir
+  setTimeout(() => {
+    window.print();
+    applyThemeMode(prevMode);
+  }, 250);
+});
+
+
