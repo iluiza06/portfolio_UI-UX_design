@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Isadora — Portfólio (Pink • Galaxy Dark)</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    <div class="galaxy-wrap" aria-hidden="true">
+        <div class="galaxy nebula"></div>
+        <canvas id="stars"></canvas>
+    </div>
+    <!-- NAV -->
+    <nav class="nav">
+        <div class="container nav-inner">
+            <a class="brand" href="#top"><span class="dot"></span> Isadora • Designer Digital — UI/UX & Audiovisual</a>
+            <div class="nav-links">
+                <a href="#projetos">Projetos</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#skills">Skills</a>
+                <a href="#contato">Contato</a>
+                <button id="themeToggle" class="toggle" aria-pressed="false" aria-label="Alternar tema"><span
+                        id="themeIcon">🌀</span> <span id="themeText">Auto</span></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header id="top" class="hero reveal">
+        <div class="halo" aria-hidden="true"></div>
+        <div class="container hero-grid">
+            <div>
+                <span class="pill">Portfólio • 2025</span>
+                <h1 class="title-xl" style="margin-top:14px">Isadora Luiza<br>Designer Digital — UI/UX & Audiovisual</h1>
+                <p class="summary">Interfaces modernas com foco em acessibilidade e clareza. Adoro transformar requisitos confusos em fluxos simples e fáceis de usar. Tenho experiência com Figma, testes de usabilidade e edição de vídeo para redes sociais usando CapCut (cortes, legendas e ritmo voltado para conteúdo digital).</p>
+                <div class="row" style="margin-top:18px">
+                    <a class="btn" href="#projetos">Ver projetos</a>
+                    <a class="btn secondary" href="#contato">Falar no WhatsApp</a>
+                </div>
+                <div class="row" style="margin-top:14px ">
+                    <span class="chip">UI/UX</span>
+                    <span class="chip">Audiovisual</span>
+                    <span class="chip">Edição de vídeo</span>
+                    <span class="chip">Acessibilidade</span>
+                    <span class="chip">Figma</span>
+                </div>
+            </div>
+            <div>
+                <div class="media-card parallax reveal">
+                    <div class="thumb" style="aspect-ratio:4/3">
+                        <strong style="color:var(--primary)">Preview • Galáxia ✦</strong>
+                    </div>
+                    <div class="pad">
+                        <p class="muted">Tema escuro cria um efeito de <b>galáxia</b> com nebulosas animadas,
+                            estrelinhas e cartões com microinterações.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- PROJETOS -->
+    <section id="projetos" class="reveal">
+        <div class="container">
+            <div class="row" style="align-items:flex-end;justify-content:space-between">
+                <h2 class="title-md">Projetos em Destaque</h2>
+                <div class="row" role="group" aria-label="Filtros de projetos">
+                    <button class="chip" data-filter="all">Todos</button>
+                    <button class="chip" data-filter="uiux">UI/UX</button>
+                    <button class="chip" data-filter="frontend">Front‑end</button>
+                    <button class="chip" data-filter="academico">Acadêmico</button>
+                    <button class="chip" data-filter="academico">Edição</button>
+                </div>
+            </div>
+
+            <div class="spacer"></div>
+
+            <div class="grid cols-3" id="grid-projects">
+                <article class="card parallax reveal" data-tags="uiux academico" aria-labelledby="p1-title">
+                    <div class="thumb" aria-hidden="true">
+                        <span class="chip" style="position:absolute;margin:12px">UI/UX • Design System</span>
+                    </div>
+                    <div class="body">
+                        <h3 id="p1-title" class="title-sm" style="margin:0 0 6px 0">Projeto JotaNunes Construtora</h3>
+                        <p class="muted">Sistema que realizei a construcao do design completo no Figma para a JotaNunes Construtora</p>
+                        <div class="tags">
+                            <span class="chip">Figma</span>
+                            <span class="chip">UI/UX</span>                           
+                            <span class="chip">Prototipação</span>
+                            <span class="chip">Design System</span>
+                        </div>
+                        <div class="row" style="margin-top:12px">
+                            <button class="btn" data-open="modal-jogo">Ver estudo de caso</button>
+                            <a class="btn secondary" href="https://www.figma.com/proto/gABkjkW96dxTdeihN8QoYV/Untitled?node-id=0-1&t=Y9VosFuape0ZWXnD-1" target="_blank" rel="noreferrer">Projeto</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card parallax reveal" data-tags="frontend uiux">
+                    <div class="thumb"><span class="chip" style="position:absolute;margin:12px">UI/UX • Design System</span></div>
+                    <div class="body">
+                        <h3 class="title-sm" style="margin:0 0 6px 0">App AutomataLearn</h3>
+                        <p class="muted">Protótipo de aplicativo educacional focado em autômatos, com áreas para aluno e professor.</p>
+                        <div class="tags">
+                            <span class="chip">Figma</span>
+                            <span class="chip">UI/UX</span>
+                            <span class="chip">Prototipação</span>
+                            <span class="chip">Design System</span>
+                        </div>
+                        <div class="row" style="margin-top:12px">
+                            <button class="btn" data-open="modal-real">Ver estudo de caso</button>
+                            <a class="btn secondary" href="https://www.figma.com/proto/45mWT08xxKxSmUfRB7rOam/App---AutomataLearn?node-id=0-1&t=8ZAvVl1AfCZCUEum-1" target="_blank" rel="noreferrer">Projeto</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card parallax reveal" data-tags="uiux academico">
+                    <div class="thumb"><span class="chip" style="position:absolute;margin:12px">UI/UX • Design System</span>
+                    </div>
+                    <div class="body">
+                        <h3 class="title-sm" style="margin:0 0 6px 0">Projeto Rodas Livres</h3>
+                        <p class="muted">Interface web para o projeto Rodas Livres, focada no cadastro e acompanhamento de tutores e animais atendidos.</p>
+                        <div class="tags">
+                            <span class="chip">Figma</span>
+                            <span class="chip">UI/UX</span>
+                            <span class="chip">Prototipação</span>
+                            <span class="chip">Design System</span>
+                        </div>
+                        <div class="row" style="margin-top:12px">
+                            <button class="btn" data-open="modal-portal">Ver estudo de caso</button>
+                            <a class="btn secondary" href="https://www.figma.com/design/vLQABpFMT1BNy6MbDhFbty/Untitled?node-id=0-1&t=yRfnldTTMIJDuZKF-1" target="_blank" rel="noreferrer">Projeto</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="reveal">
+        <div class="container">
+            <h2 class="title-md">Sobre</h2>
+            <p class="muted">Estudante de Sistemas de Informação (UNIT) e estagiária de TI na EMSURB. Foco em interface limpa, acessível e bem documentada. Trabalho com Figma, testes de usabilidade e tenho noções de front-end para apoiar a implementação. Também atuo com edição e manipulação de vídeos para social media e materiais audiovisuais, usando ferramentas como CapCut.</p>
+     <div class="grid cols-2" style="margin-top:14px">
+    <!-- CARD 1 - EXPERIÊNCIAS -->
+    <div class="card parallax reveal">
+        <div class="body">
+            <h3 class="title-sm" style="margin-top:0">Experiências</h3>
+            <div class="timeline">
+                <div class="item">
+                    <span class="dot"></span>
+                    <b>EMSURB — Estágio TI - UI/UX Designer</b><br>
+                    <span class="muted">Jul 2024 — atual</span><br>
+                    Protótipos, front-end e organização visual de sistemas internos.
+                </div>
+
+                <div class="item">
+                    <span class="dot"></span>
+                    <b>Projetos JotaNunes Construtora</b><br>
+                    <span class="muted">2025</span><br>
+                    Protótipo em Figma.
+                </div>
+
+                <div class="item">
+                    <span class="dot"></span>
+                    <b>Projeto App - AutomataLearn</b><br>
+                    <span class="muted">2025</span><br>
+                    Protótipo de aplicativo de estudos desenvolvido no Figma.
+                </div>
+
+                <div class="item">
+                    <span class="dot"></span>
+                    <b>Projeto Mural Intranet Notícias</b><br>
+                    <span class="muted">2025</span><br>
+                    Protótipo em Figma da repaginação da plataforma de notícias da Empresa Municipal de Serviços Urbanos.
+                </div>
+
+                <div class="item">
+                    <span class="dot"></span>
+                    <b>Projeto Bonsae</b><br>
+                    <span class="muted">2025</span><br>
+                    Protótipo em Figma da empresa Bonsae para automatizar tarefas.
+                </div>
+
+                <div class="item">
+                    <span class="dot"></span>
+                    <b>Projeto Loja Online</b><br>
+                    <span class="muted">2024</span><br>
+                    Protótipo em Figma de e-commerce focado em montagem personalizada de bicicletas.
+                </div>
+            </div>
+
+            <a class="btn secondary" href="#" download>Baixar CV (PDF)</a>
+        </div>
+    </div>
+
+    <!-- CARD 2 - DESTAQUES -->
+    <div class="card parallax reveal">
+    <div class="body">
+        <h3 class="title-sm" style="margin-top:0">Destaques</h3>
+        <ul class="muted">
+            <li>Design inclusivo com feedbacks sonoros, pictogramas e foco em acessibilidade.</li>
+            <li>Criação de protótipos organizados e bem documentados (Figma, PDFs, slides).</li>
+            <li>Especificações visuais e organização de componentes para times de desenvolvimento.</li>
+            <li>Edição de vídeos curtos e peças audiovisuais para redes sociais (CapCut e ferramentas similares).</li>
+        </ul>
+    </div>
+</div>
+
+</div>
+
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="reveal">
+        <div class="container">
+            <h2 class="title-md">Skills</h2>
+            <div class="grid cols-3" style="margin-top:12px">
+                <div class="card parallax reveal">
+                    <div class="body">
+                        <h3 class="title-sm" style="margin-top:0">UI/UX</h3>
+                        <p class="muted">Arquitetura de informação, fluxos, protótipos, heurísticas, testes,
+                            acessibilidade.</p>
+                        <div class="tags">
+                            <span class="chip">Figma</span>
+                            <span class="chip">UI Kits</span>
+                            <span class="chip">Acessibilidade</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card parallax reveal">
+                    <div class="body">
+                        <h3 class="title-sm" style="margin-top:0">Front‑end</h3>
+                        <p class="muted">HTML semântico, CSS responsivo, JS limpo e componentes reusáveis.</p>
+                        <div class="tags">
+                            <span class="chip">HTML</span>
+                            <span class="chip">CSS</span>
+                            <span class="chip">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+                        <div class="card parallax reveal">
+                    <div class="body">
+                        <h3 class="title-sm" style="margin-top:0">Audiovisual</h3>
+                        <p class="muted">Edição de vídeos para redes sociais: cortes, ajustes de ritmo, inserção de textos,
+        trilhas e efeitos simples, sempre alinhados à identidade visual da marca.</p>
+                        <div class="tags">
+                            <span class="chip">CapCut</span>
+                            <span class="chip">Edição de Vídeo</span>
+                            <span class="chip">Social Media</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card parallax reveal">
+                    <div class="body">
+                        <h3 class="title-sm" style="margin-top:0">Soft Skills</h3>
+                        <p class="muted">Comunicação clara, documentação, organização visual e foco no usuário.</p>
+                        <div class="tags">
+                            <span class="chip">Documentação</span>
+                            <span class="chip">Pesquisa</span>
+                            <span class="chip">Trabalho em equipe</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" class="reveal">
+        <div class="container">
+            <h2 class="title-md">Contato</h2>
+            <div class="grid cols-2" style="margin-top:12px;align-items:center">
+                <div class="parallax reveal">
+                    <p class="muted">Bora conversar sobre vagas, estágios ou projetos? Respondo mais rápido no WhatsApp.
+                    </p>
+                    <div class="row" style="margin-top:10px">
+                        <a class="btn"
+                            href="https://wa.me/5579988655629?text=Ol%C3%A1%20Isadora!%20Quero%20conversar%20sobre%20seu%20portf%C3%B3lio."
+                            target="_blank" rel="noreferrer">Chamar no WhatsApp</a>
+                        <a class="btn secondary" href="mailto:isadoraluiza551@gmail.com">Enviar e‑mail</a>
+                    </div>
+                </div>
+                <div class="card parallax reveal">
+                    <div class="body">
+                        <h3 class="title-sm" style="margin-top:0">Links</h3>
+                        <div class="links-row">
+                            <a class="btn secondary" href="https://www.linkedin.com/in/isaaaa" target="_blank"
+                                rel="noreferrer">
+                                LinkedIn
+                            </a>
+
+                            <a class="btn secondary" href="https://figma.com/@isadoraluiza" target="_blank"
+                                rel="noreferrer">
+                                Figma
+                            </a>
+
+                            <a class="btn secondary" href="https://github.com/iluiza06" target="_blank"
+                                rel="noreferrer">
+                                GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-inner">
+            <small>© <span id="y"></span> Isadora Luiza</small>
+            <small class="muted">Tema Pink & Galaxy — HTML, CSS e JS.</small>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <div class="fab">
+        <a class="btn" aria-label="WhatsApp"
+            href="https://wa.me/5579988655629?text=Ol%C3%A1%20Isadora!%20Quero%20conversar%20sobre%20seu%20portf%C3%B3lio."
+            target="_blank" rel="noreferrer">WhatsApp</a>
+    </div>
+
+    <!-- Modais de Case -->
+    <dialog id="modal-jogo">
+        <div class="modal-head">
+            <strong>Projeto JotaNunes Construtora — Estudo de Caso</strong>
+            <button class="close" data-close>Fechar</button>
+        </div>
+        <div class="modal-body">
+            <p> Sistema web para a JotaNunes Construtora com login e controle de acesso por nível de usuário. O projeto conta com mais de 10 telas, cada uma com sua função (cadastros, listagens, edição, visualização de dados) e versões específicas para gestor, administrador e servidor, garantindo que cada perfil só veja e faça o que é relevante para o seu papel.</p>
+            
+        </div>
+    </dialog>
+
+    <dialog id="modal-real">
+        <div class="modal-head">
+            <strong>App AutomataLearn — Estudo de Caso</strong>
+            <button class="close" data-close>Fechar</button>
+        </div>
+        <div class="modal-body">
+            <p>Projeto de aplicativo educacional focado em automatos, com fluxo completo de login, cadastro e recuperação de senha. O app tem áreas separadas para aluno e professor, cada uma com home própria, listagem de módulos, aulas e desafios. O aluno acompanha progresso, certificados, notificações e feedbacks em tempo real sobre atividades concluídas. O professor gerencia turmas, vê desempenho dos alunos e envia retornos diretamente pelo app. O projeto inclui mais de 30 telas em alta fidelidade, com navegação por abas, perfil configurável e opções de segurança como autenticação por biometria.</p>
+            
+        </div>
+    </dialog>
+
+    <dialog id="modal-portal">
+        <div class="modal-head">
+            <strong>Projeto Rodas Livres — Estudo de Caso</strong>
+            <button class="close" data-close>Fechar</button>
+        </div>
+        <div class="modal-body">
+            <p>O sistema possui telas com formulários completos, listagens e fluxos de edição, organizados em abas (dados gerais, saúde, histórico, fotos, acompanhamento etc.).
+Criei telas específicas para o cadastro inicial, atualização de informações e visualização em tabela, facilitando a busca pelos animais e seus responsáveis. Todo o layout foi pensado para uso em desktop, com campos bem distribuídos, hierarquia visual clara e navegação consistente entre as etapas do projeto.</p>
+        </div>
+    </dialog>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
