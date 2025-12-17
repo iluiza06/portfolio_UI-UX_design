@@ -700,26 +700,25 @@ dialog::backdrop {
 }
 
 /* luas orbitando */
-.galaxyMark .orbit {
-    transform-origin: 260px 170px;
-    animation: orbitSpin 4.2s linear infinite;
+.galaxyMark .orbit{
+  transform-box: view-box;         /* usa o viewBox como referência */
+  transform-origin: 260px 160px;   /* centro do planeta (cx=260, cy=160) */
+  animation: svgOrbitSpin 4.2s linear infinite;
+  will-change: transform;
+}
+.galaxyMark .moon2{
+  transform-origin: 260px 170px;
+  transform-box: fill-box;
 }
 
-.galaxyMark .moon2 {
-    transform-origin: 260px 170px;
-    transform: rotate(180deg);
-    /* começa do outro lado */
-}
-
-@keyframes orbitSpin {
-    to {
-        transform: rotate(360deg);
-    }
+@keyframes svgOrbitSpin{
+  to { transform: rotate(360deg); }
 }
 
 /* estrelinhas piscando */
-.galaxyMark .twinkle {
-    animation: twinkle 1.6s ease-in-out infinite;
+.galaxyMark .twinkle{
+  animation: twinkle 1.6s ease-in-out infinite;
+  transform-origin: center;
 }
 
 .galaxyMark .twinkle:nth-child(2) {
@@ -741,6 +740,12 @@ dialog::backdrop {
 .galaxyMark .twinkle:nth-child(6) {
     animation-duration: 3.0s;
 }
+
+@keyframes twinkle {
+  0%, 100% { opacity: .25; transform: scale(.90); }
+  50%      { opacity: 1;   transform: scale(.95); }
+}
+
 
 /* =========================
    TEMA: fundo galáxia x fundo claro
@@ -822,6 +827,7 @@ html[data-theme="light"] body {
 }
 
 /* Órbitas */
+/* Órbitas (Solar / tema claro) — FIX: nome único pra não conflitar com o SVG */
 .solar .orbit{
   position:absolute;
   left:50%;
@@ -829,14 +835,14 @@ html[data-theme="light"] body {
   transform: translate(-50%,-50%);
   border-radius:999px;
   border: 1px dashed rgba(0,0,0,.12);
-  animation: orbitSpin 14s linear infinite;
+  animation: solarOrbitSpin 14s linear infinite;
 }
 
 .solar .orbit.o1{ width: 150px; height:150px; animation-duration: 10s; }
 .solar .orbit.o2{ width: 230px; height:230px; animation-duration: 14s; }
 .solar .orbit.o3{ width: 320px; height:320px; animation-duration: 18s; }
 
-@keyframes orbitSpin {
+@keyframes solarOrbitSpin {
   from { transform: translate(-50%,-50%) rotate(0deg); }
   to   { transform: translate(-50%,-50%) rotate(360deg); }
 }
@@ -891,4 +897,111 @@ html[data-theme="light"] body {
 /* No tema claro, some o “planeta/lua” do hero (coluna 2) */
 html[data-theme="light"] .hero .media-card {
   display: none !important;
+}
+
+/* =========================
+   MOBILE PACK (RESPONSIVO)
+   Cole no final do style.css
+========================= */
+
+/* evita scroll lateral */
+html, body { max-width: 100%; overflow-x: hidden; }
+
+/* nav: quebra bonitinha e botão do tema menor */
+@media (max-width: 840px){
+  .nav-inner{
+    height: auto;
+    padding: 12px 0;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brand{ font-size: .95rem; }
+  .nav-links{
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .nav-links a{ font-size: .95rem; }
+  .toggle{ padding: .45rem .6rem; border-radius: 10px; }
+}
+
+/* hero: 1 coluna + espaçamento menor */
+@media (max-width: 980px){
+  .hero{ padding: 64px 0 34px; }
+  .hero-grid{ grid-template-columns: 1fr; gap: 18px; }
+  .title-xl{ font-size: clamp(1.9rem, 8.2vw, 2.6rem); }
+  .hero .summary{ font-size: 1rem; }
+}
+
+/* botões e chips: ocupam mais a largura */
+@media (max-width: 640px){
+  .row.hero-actions .btn{
+    width: 100%;
+    justify-content: center;
+  }
+  .row.hero-chips{ gap: 8px; }
+  .chip{ font-size: .82rem; padding: .38rem .62rem; }
+}
+
+/* grid projetos e skills: 1 coluna no mobile */
+@media (max-width: 900px){
+  .grid.cols-3{ grid-template-columns: 1fr; }
+  .grid.cols-2{ grid-template-columns: 1fr; }
+}
+
+/* thumbs e cards mais confortáveis */
+@media (max-width: 640px){
+  .card{ border-radius: 16px; }
+  .card .body{ padding: 14px; }
+  .card .thumb{ aspect-ratio: 4/3; }
+}
+
+/* filtros de projetos: vira “rolagem horizontal” */
+@media (max-width: 640px){
+  #projetos .row[role="group"]{
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+  }
+  #projetos .row[role="group"]::-webkit-scrollbar{ height: 6px; }
+  #projetos .row[role="group"]::-webkit-scrollbar-thumb{
+    background: rgba(0,0,0,.15);
+    border-radius: 999px;
+  }
+}
+
+/* modais em mobile */
+@media (max-width: 640px){
+  dialog{
+    width: 96vw;
+    max-width: 96vw;
+  }
+  .modal-head{ padding: 14px; }
+  .modal-body{ padding: 14px; }
+}
+
+/* WhatsApp flutuante: menor e não cobre conteúdo */
+@media (max-width: 640px){
+  .fab{ right: 12px; bottom: 12px; }
+  .fab .btn{ padding: .75rem .95rem; border-radius: 14px; }
+}
+
+/* fundo solar (tema claro): reduz e joga mais pra canto no mobile */
+@media (max-width: 640px){
+  .solar{
+    right: 10px;
+    top: 90px;
+    width: 240px;
+    height: 240px;
+    opacity: .95;
+  }
+}
+
+/* planeta/logo do hero: diminui no mobile */
+@media (max-width: 640px){
+  .media-card .thumb{ aspect-ratio: 16/10; }
+  .galaxyMark .logoTitle{ font-size: 22px; letter-spacing: 8px; }
 }

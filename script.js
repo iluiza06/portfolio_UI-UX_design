@@ -157,3 +157,18 @@ document.getElementById('btnPdf')?.addEventListener('click', () => {
 });
 
 
+// offset para não esconder a seção atrás da navbar (mobile/desktop)
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href');
+    if (!id || id === '#') return;
+    const target = document.querySelector(id);
+    if (!target) return;
+
+    e.preventDefault();
+    const navH = document.querySelector('.nav')?.offsetHeight || 0;
+    const y = target.getBoundingClientRect().top + window.scrollY - navH - 10;
+
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  });
+});
